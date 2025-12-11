@@ -1,0 +1,17 @@
+[user]
+	name = Dario Castellano
+	email = dario.castellano@etuitus.it
+[core]
+	excludesfile = /Users/dariocastellano/.gitignore_global
+[difftool "sourcetree"]
+	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
+	path = 
+[mergetool "sourcetree"]
+	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
+	trustExitCode = true
+[init]
+	defaultBranch = master
+[commit]
+	template = /Users/dariocastellano/.stCommitMsg
+[url "ssh://git@gitlab.etuitus.it/"]
+	insteadOf = https://gitlab.etuitus.it/

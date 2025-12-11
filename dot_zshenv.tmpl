@@ -1,0 +1,98 @@
+# Key material export
+export LUKE_P12=~/key-materials/Luke_Skywalker/04022022111927.p12
+export LUKE_P12_PASSWD=$(cat ~/key-materials/Luke_Skywalker/04022022111927.txt)
+export LUKE_KEY_PEM=~/key-materials/Luke_Skywalker/luke.key.pem
+export LUKE_CERT_PEM=~/key-materials/Luke_Skywalker/luke.crt.pem
+
+# Timestamp service export
+export TS_SERVICE_URL="{{ (index (bitwarden "item" "Infocert Timestamp service").login.uris 0).uri }}"
+export TS_SERVICE_USERNAME="{{ (bitwarden "item" "Infocert Timestamp service").login.username }}"
+export TS_SERVICE_PASSWORD="{{ (bitwarden "item" "Infocert Timestamp service").login.password }}"
+
+# Algorand client export
+export PURESTAKE_ALGOD_ADDRESS="{{ (bitwardenFields "item" "Purestake").api_endpoint.value }}"
+export PURESTAKE_ALGOD_TOKEN="{{ (bitwardenFields "item" "Purestake").api_key.value }}"
+
+# Openssl export
+CPPFLAGS="-I/opt/homebrew/opt/openssl@3/include -I/opt/homebrew/opt/zlib/include"
+LDFLAGS="-L/opt/homebrew/opt/openssl@3/lib -L/opt/homebrew/opt/zlib/lib"
+
+# ssh
+export SSH_KEY_PATH="~/.ssh/rsa_id"
+
+# Hetzner
+export HETZNER_VPS_USER=dariocastellano
+export HETZNER_VPS_HOST=135.181.28.250
+
+# Flutter
+export PATH="$PATH:/Users/dariocastellano/development/flutter/bin"
+export PATH="$PATH:/Users/dariocastellano/bin"
+export FLUTTER_ROOT="/Users/dariocastellano/development/flutter/bin"
+export PATH="$PATH":"$HOME/.pub-cache/bin"
+
+# JAVA
+#export JAVA_HOME=$(/usr/libexec/java_home)
+# export JAVA_HOME="/opt/homebrew/opt/openjdk"
+export JAVA_HOME="/opt/homebrew/opt/openjdk@21"
+export PATH="$JAVA_HOME/bin:$PATH"
+# For compilers to find this version
+export CPPFLAGS="-I/opt/homebrew/opt/openjdk@21/include"
+# export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
+
+# Maven
+export M2_HOME="/Users/dariocastellano/development/apache-maven-3.9.9"
+PATH="${M2_HOME}/bin:${PATH}"
+export PATH
+
+# Android
+export ANDROID_HOME="$HOME/development/Android/sdk"
+export PATH="$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools:$PATH"
+
+# Golang
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export PATH=$GOPATH/bin:$GOROOT/bin:$HOME/.local/bin:$PATH
+
+# Homebrew
+export PATH="/opt/homebrew/bin:$PATH"
+export HOMEBREW_NO_AUTO_UPDATE=1
+
+# Brewed Ruby
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+export LDFLAGS="-L/opt/homebrew/opt/ruby/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/ruby/include"
+export PKG_CONFIG_PATH="/opt/homebrew/opt/ruby/lib/pkgconfig"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+
+export GEM_HOME=$HOME/.gem
+export PATH=$GEM_HOME/bin:$PATH
+
+. "$HOME/.cargo/env"
+
+# kollzsh
+KOLLZSH_MODEL="qwen2.5-coder:7b"
+KOLLZSH_HOTKEY="^o"
+KOLLZSH_COMMAND_COUNT=5
+KOLLZSH_URL="http://localhost:11434"
+KOLLZSH_KEEP_ALIVE="1h"
+KOLLZSH_PYTHON3="python3"
+
+# Ollama
+export OLLAMA_API_BASE=http://127.0.0.1:11434
+
+# Cocoapods
+export COCOAPODS_ART_AUTH="{{ (bitwarden "item" "CocoaPods Art IC").login.username }}:{{ (bitwarden "item" "CocoaPods Art IC").login.password }}"
+
+# Cloudflare zero trust
+export CLOUDFLARE_TOKEN="{{ (bitwardenFields "item" "Cloudflare Zero Trust").token.value }}"
+
+# Textmate
+export EDITOR="/usr/local/bin/mate -w"
+
+# Default GGUF model location
+export GGUF_PATH=~/.llamabarn
+
